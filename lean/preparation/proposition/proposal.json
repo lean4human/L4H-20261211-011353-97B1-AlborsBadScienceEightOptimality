@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real $8\\times8$ matrix $A$ whose rows all have Euclidean norm one, define",
+      "id": "matrix-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : Matrix (Fin 8) (Fin 8) ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entries of $A$ are real, and $\\sum_{j=1}^{8} A_{ij}^{2}=1$ for every $i\\in\\{1,\\ldots,8\\}$.",
+      "id": "unit-rows",
+      "lean_fragment": "  ∀ A : Matrix (Fin 8) (Fin 8) ℝ,\n    (∀ i : Fin 8, Finset.univ.sum (fun j : Fin 8 => (A i j) ^ 2) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\beta(A)=2^{-8}\\sum_{x\\in\\{-1,1\\}^{8}}\\|Ax\\|_\\infty,\\qquad \\|y\\|_\\infty=\\max_{1\\le i\\le 8}|y_i|.$$",
+      "id": "uniform-infinity-norm-average",
+      "lean_fragment": "      ((2 : ℝ) ^ (8 : ℕ))⁻¹ *\n        Finset.univ.sum (fun x : Fin 8 → Bool =>\n          ‖Matrix.mulVec A (fun j => if x j then (1 : ℝ) else -1)‖) ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $I_k$ denote the $k\\times k$ identity matrix. The matrix obtained by applying the lifting construction twice to $M_2/\\sqrt{2}$ is $A_8$, where\n\n$$M_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad M_4=\\begin{pmatrix}M_2&I_2\\\\ M_2&-I_2\\end{pmatrix},\\qquad A_8=\\frac12\\begin{pmatrix}M_4&I_4\\\\ M_4&-I_4\\end{pmatrix}.$$\n\nCorollary 4 gives $\\beta(A_8)=2$. Does $\\beta(A)\\le 2$ hold for every such $A$?",
+      "id": "eight-dimensional-optimality",
+      "lean_fragment": "  ∀ A : Matrix (Fin 8) (Fin 8) ℝ,\n    (∀ i : Fin 8, Finset.univ.sum (fun j : Fin 8 => (A i j) ^ 2) = 1) →\n      ((2 : ℝ) ^ (8 : ℕ))⁻¹ *\n        Finset.univ.sum (fun x : Fin 8 → Bool =>\n          ‖Matrix.mulVec A (fun j => if x j then (1 : ℝ) else -1)‖) ≤ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a9df17153074c9dfef2ea61b3654b8c8095e0b78",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition represents the complete eight-dimensional sign cube with Boolean coordinates, takes the arithmetic mean of the infinity norms of its images, and asks for the universal upper bound of two.",
+      "credit": "Alex Albors, Hisham Bhatti, Lukshya Ganjoo, Raymond Guo, Dmitriy Kunisky, Rohan Mukherjee, Alicia Stepin, and Tony Zeng pose the eight-dimensional question in section two point two of the second arXiv version. They credit Stefan Steinerberger with the original bad science matrix problem and a matching construction, which they trace to Dmitriy Kunisky’s work on the Komlós problem.",
+      "motivation": "The lifting construction produces a feasible eight-dimensional matrix with objective value two. The question asks whether that value is the exact maximum for all real square matrices of order eight whose rows have unit Euclidean norm.",
+      "statement": "For a real $8\\times8$ matrix $A$ whose rows all have Euclidean norm one, define\n\n$$\\beta(A)=2^{-8}\\sum_{x\\in\\{-1,1\\}^{8}}\\|Ax\\|_\\infty,\\qquad \\|y\\|_\\infty=\\max_{1\\le i\\le 8}|y_i|.$$\n\nLet $I_k$ denote the $k\\times k$ identity matrix. The matrix obtained by applying the lifting construction twice to $M_2/\\sqrt{2}$ is $A_8$, where\n\n$$M_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad M_4=\\begin{pmatrix}M_2&I_2\\\\ M_2&-I_2\\end{pmatrix},\\qquad A_8=\\frac12\\begin{pmatrix}M_4&I_4\\\\ M_4&-I_4\\end{pmatrix}.$$\n\nCorollary 4 gives $\\beta(A_8)=2$. Does $\\beta(A)\\le 2$ hold for every such $A$?",
+      "title": "Optimality of the lifted eight-dimensional bad science matrix"
+    },
+    "zh": {
+      "contribution": "Lean 命题用布尔坐标表示八维符号立方体的全部顶点，对这些顶点的矩阵像取无穷范数并求算术平均，要求证明该平均值至多为二。",
+      "credit": "八阶最优性问题见 Alex Albors、Hisham Bhatti、Lukshya Ganjoo、Raymond Guo、Dmitriy Kunisky、Rohan Mukherjee、Alicia Stepin 和 Tony Zeng 的预印本第二版第二点二节。论文把原始矩阵优化问题和相同构造归功于 Stefan Steinerberger，并将构造追溯到 Dmitriy Kunisky 关于 Komlós 问题的工作。",
+      "motivation": "提升构造给出一个各行欧氏范数为一、目标值达到二的八阶实方阵。原问题询问二是否为所有这类矩阵能达到的精确最大值。",
+      "statement": "设 $A$ 为每行欧氏范数均为一的实 $8\\times8$ 矩阵，定义\n\n$$\\beta(A)=2^{-8}\\sum_{x\\in\\{-1,1\\}^{8}}\\|Ax\\|_\\infty,\\qquad \\|y\\|_\\infty=\\max_{1\\le i\\le 8}|y_i|.$$\n\n记 $I_k$ 为 $k\\times k$ 单位矩阵。从 $M_2/\\sqrt{2}$ 出发连续应用两次提升构造，所得矩阵 $A_8$ 由下式给出。\n\n$$M_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad M_4=\\begin{pmatrix}M_2&I_2\\\\ M_2&-I_2\\end{pmatrix},\\qquad A_8=\\frac12\\begin{pmatrix}M_4&I_4\\\\ M_4&-I_4\\end{pmatrix}.$$\n\n推论 4 给出 $\\beta(A_8)=2$。对每个满足上述条件的 $A$，是否都有 $\\beta(A)\\le 2$？",
+      "title": "提升构造所得八阶坏科学矩阵的最优性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011353-97B1-AlborsBadScienceEightOptimality",
+  "review_scope": {
+    "boundary_cases": "Individual entries can vanish. The dimensions and the number of signs are fixed, and the bound permits equality or more than one attaining matrix.",
+    "correspondence": {
+      "conclusion": "For every matrix in the comparison class, the expected infinity norm under a uniform sign vector is at most two.",
+      "correspondence": "The outer binder and rowwise sum encode the feasible class, and the Boolean-indexed finite sum uses the full sign cube. The right-hand side equals the candidate value.",
+      "definitions": "Section 1 defines the objective as the mean infinity norm of the images of uniform sign vectors. Theorem 2 and Corollary 4 specify the lift and attainment.",
+      "hypotheses": "The comparison class consists of all real square matrices of order eight with unit Euclidean norm in every row.",
+      "reviewer": "site-review-icPIYy7q76HijZjXRfUIoTABIUIkvmvhxCKBqS8lPD4",
+      "scope": "The target is the independently stated eight-dimensional question in section 2.2. The paper’s five-dimensional question and its two-row conjecture quantify different classes.",
+      "source_statement": "Section 2.2, at the start of page six of the second arXiv version, asks whether the order-eight matrix constructed by lifting is optimal."
+    },
+    "dependencies": "The frozen file imports Mathlib for matrices, finite sums, and real norms. Theorem 2 and Corollary 4 justify using the explicit value two for the candidate.",
+    "domains": "The rows and columns each use eight indices over the real numbers. The sign-vector average ranges over all Boolean assignments to the eight coordinates.",
+    "nonvacuity": "The identity matrix satisfies the row condition, and the paper’s lifted candidate satisfies it and gives equality at two.",
+    "preparer": "site-publication-a9df17153074c9dfef2ea61b3654b8c8095e0b78",
+    "reviewer": "site-review-icPIYy7q76HijZjXRfUIoTABIUIkvmvhxCKBqS8lPD4",
+    "source_sha256": "be995a6d68cac707f464106feca33a69f3cf2066bedae97957e626b73581c1c0",
+    "target_digest": "28c99633402a56bc6ca6c416f88c9c280b5a4431000da6ae9b8558051016e0dd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alex Albors",
+      "Hisham Bhatti",
+      "Lukshya Ganjoo",
+      "Raymond Guo",
+      "Dmitriy Kunisky",
+      "Rohan Mukherjee",
+      "Alicia Stepin",
+      "Tony Zeng"
+    ],
+    "locator": "Section 2.2, the paragraph following Corollary 4 at the start of page 6.",
+    "path": "README.md",
+    "prior_credit": "The authors credit Stefan Steinerberger for the bad science matrix problem and the matching construction. They trace the construction to Dmitriy Kunisky’s work on the Komlós problem.",
+    "revision": "a9df17153074c9dfef2ea61b3654b8c8095e0b78",
+    "sha256": "be995a6d68cac707f464106feca33a69f3cf2066bedae97957e626b73581c1c0"
+  },
+  "source_digest": "be995a6d68cac707f464106feca33a69f3cf2066bedae97957e626b73581c1c0",
+  "sources": {
+    "README.md": {
+      "sha256": "be995a6d68cac707f464106feca33a69f3cf2066bedae97957e626b73581c1c0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : Matrix (Fin 8) (Fin 8) ℝ,\n    (∀ i : Fin 8, Finset.univ.sum (fun j : Fin 8 => (A i j) ^ 2) = 1) →\n      ((2 : ℝ) ^ (8 : ℕ))⁻¹ *\n        Finset.univ.sum (fun x : Fin 8 → Bool =>\n          ‖Matrix.mulVec A (fun j => if x j then (1 : ℝ) else -1)‖) ≤ 2\n",
+    "state": "preparing",
+    "target_digest": "28c99633402a56bc6ca6c416f88c9c280b5a4431000da6ae9b8558051016e0dd"
+  },
+  "target_id": "proposition"
+}
