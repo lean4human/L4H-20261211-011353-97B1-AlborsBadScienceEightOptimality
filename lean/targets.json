@@ -24,6 +24,30 @@
           "value": "若答案为肯定，就能确定八阶实矩阵在逐行欧氏范数为一的条件下，将符号向量映射后所得无穷范数的平均值的精确最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "Individual entries can vanish. The dimensions and the number of signs are fixed, and the bound permits equality or more than one attaining matrix.",
+        "correspondence": {
+          "conclusion": "For every matrix in the comparison class, the expected infinity norm under a uniform sign vector is at most two.",
+          "correspondence": "The outer binder and rowwise sum encode the feasible class, and the Boolean-indexed finite sum uses the full sign cube. The right-hand side equals the candidate value.",
+          "definitions": "Section 1 defines the objective as the mean infinity norm of the images of uniform sign vectors. Theorem 2 and Corollary 4 specify the lift and attainment.",
+          "hypotheses": "The comparison class consists of all real square matrices of order eight with unit Euclidean norm in every row.",
+          "reviewer": "site-review-icPIYy7q76HijZjXRfUIoTABIUIkvmvhxCKBqS8lPD4",
+          "scope": "The target is the independently stated eight-dimensional question in section 2.2. The paper’s five-dimensional question and its two-row conjecture quantify different classes.",
+          "source_statement": "Section 2.2, at the start of page six of the second arXiv version, asks whether the order-eight matrix constructed by lifting is optimal."
+        },
+        "dependencies": "The frozen file imports Mathlib for matrices, finite sums, and real norms. Theorem 2 and Corollary 4 justify using the explicit value two for the candidate.",
+        "domains": "The rows and columns each use eight indices over the real numbers. The sign-vector average ranges over all Boolean assignments to the eight coordinates.",
+        "evidence": {
+          "audit_sha256": "5b5ac7cd87d9300d36b4c29c9cf76ef5550853151da4a8c8c21be5d64446605c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "64a25745949686ef6f57cc70a46f6d8313e6d8939e5d8bdc9272f2e7f53cad79"
+        },
+        "nonvacuity": "The identity matrix satisfies the row condition, and the paper’s lifted candidate satisfies it and gives equality at two.",
+        "preparer": "site-publication-a9df17153074c9dfef2ea61b3654b8c8095e0b78",
+        "reviewer": "site-review-icPIYy7q76HijZjXRfUIoTABIUIkvmvhxCKBqS8lPD4",
+        "source_sha256": "be995a6d68cac707f464106feca33a69f3cf2066bedae97957e626b73581c1c0",
+        "target_digest": "28c99633402a56bc6ca6c416f88c9c280b5a4431000da6ae9b8558051016e0dd"
+      },
       "source": {
         "authors": [
           "Alex Albors",
@@ -41,7 +65,7 @@
         "revision": "a9df17153074c9dfef2ea61b3654b8c8095e0b78",
         "sha256": "be995a6d68cac707f464106feca33a69f3cf2066bedae97957e626b73581c1c0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28c99633402a56bc6ca6c416f88c9c280b5a4431000da6ae9b8558051016e0dd"
     }
   }
