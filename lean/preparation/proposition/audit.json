@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The square shape fixes eight rows and eight columns. The real-entry domain includes negative and zero coefficients wherever row normalization permits them.",
+      "clause": "matrix-domain",
+      "conclusion": "Each feasible matrix in the quantified domain is compared to the same bound given by the lifted candidate’s value.",
+      "definitions": "Both matrix indices are drawn from finite sets with eight elements. Reindexing the manuscript’s one-based labels by Fin 8 preserves every entry.",
+      "dependencies": "Mathlib supplies finite matrix indices and real scalars. The eight-dimensional specialization follows the explicit question in section two point two.",
+      "hypotheses": "The bound is conditional on the subsequent predicate requiring each of the eight rows to have unit Euclidean norm.",
+      "nonvacuity": "The real identity matrix of order eight has a single unit coordinate in each row and is a feasible comparison matrix.",
+      "quantifiers": "The source asks about every feasible comparison matrix of order eight. The outer universal binder ranges over every real matrix of that shape.",
+      "scope_and_credit": "The paper’s first section credits Steinerberger with the general square-matrix problem. The eight authors ask the specific eight-dimensional question on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An all-zero row violates the equality. Individual zero entries and repeated unit rows remain admissible.",
+      "clause": "unit-rows",
+      "conclusion": "The normalized rows make the matrix eligible for the universal upper bound, with a single bound on the average for the whole matrix.",
+      "definitions": "A real row has squared Euclidean norm equal to the sum of its entry squares. This sum equals one exactly when its Euclidean norm equals one.",
+      "dependencies": "The equivalence uses real squares, the finite sum, and the nonnegative square root in the Euclidean norm.",
+      "hypotheses": "The source imposes a separate equality for each row. Lean places precisely this family of equalities in the antecedent.",
+      "nonvacuity": "For each row of the identity matrix the squared entries sum to one, so the antecedent can hold simultaneously for every row.",
+      "quantifiers": "The inner universal binder ranges over each row, and its finite sum ranges over every column of that row.",
+      "scope_and_credit": "Row normalization is part of the original bad science matrix objective as restated in the paper’s introduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes both signs of every vector, including the all-positive and all-negative vectors. Equal maximal coordinates yield the same norm value.",
+      "clause": "uniform-infinity-norm-average",
+      "conclusion": "The inverse of two to the eighth power multiplies the sum, yielding the arithmetic mean used in the same upper bound.",
+      "definitions": "The Boolean-to-sign map gives the input to matrix-vector multiplication. The norm on the resulting finite real function is the maximum absolute coordinate.",
+      "dependencies": "The formulation uses Mathlib finite sums, the standard matrix-vector product, and the supremum norm on a finite real function space.",
+      "hypotheses": "The functional is defined for every real matrix in the domain. The surrounding implication uses it for matrices whose rows all have norm one.",
+      "nonvacuity": "The sign cube has 256 inputs and the averaging denominator is positive. The identity matrix sends every such input to a vector of infinity norm one.",
+      "quantifiers": "The finite sum goes over all functions from the eight coordinates to Bool. Each of the 256 sign vectors appears exactly once with the same weight.",
+      "scope_and_credit": "The averaging convention and the infinity norm are those stated on page one in the introduction to the eight authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality is weak, so it permits ties, including equality at the displayed candidate, and imposes no uniqueness condition.",
+      "clause": "eight-dimensional-optimality",
+      "conclusion": "Bounding the objective by two is equivalent to bounding it by the lifted candidate’s objective. Since the candidate attains two, this is exactly the assertion that it is optimal.",
+      "definitions": "Successive lifts from the normalized order-two matrix give the displayed order-eight candidate. Corollary 4 identifies its functional value as two.",
+      "dependencies": "Theorem 2 and Corollary 4 supply feasibility and attainment for the endpoint comparison. The frozen Lean statement expresses the resulting upper-bound question directly.",
+      "hypotheses": "The comparison uses the same feasible domain for the lifted candidate and every arbitrary comparison matrix. The source’s lifting theorem gives the candidate in this domain.",
+      "nonvacuity": "The exhibited feasible candidate has value two by Corollary 4, so an affirmative answer would give a sharp bound.",
+      "quantifiers": "The candidate is fixed in the manuscript. The inequality is required for every real eight-by-eight comparison matrix satisfying the row condition.",
+      "scope_and_credit": "The question is in the paragraph after Corollary 4, on page six. Its authors cite Steinerberger and Kunisky for the antecedents of the construction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "64a25745949686ef6f57cc70a46f6d8313e6d8939e5d8bdc9272f2e7f53cad79",
+  "repository": "lean4human/L4H-20261211-011353-97B1-AlborsBadScienceEightOptimality",
+  "reviewer_operation": "site-review-icPIYy7q76HijZjXRfUIoTABIUIkvmvhxCKBqS8lPD4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 supplies the real matrix domain, unit Euclidean rows, and the uniform sign-vector average of the infinity norm. The order-two starting matrix, the lift and its value are supplied on page five by Corollary 2, Theorem 2 and Corollary 4. The explicit optimality question on page six is therefore equivalent to the universal upper bound of two. The four anchored clauses account for the full quantification, hypothesis, objective, and comparison direction.",
+  "source_digest": "be995a6d68cac707f464106feca33a69f3cf2066bedae97957e626b73581c1c0",
+  "target_id": "proposition"
+}
