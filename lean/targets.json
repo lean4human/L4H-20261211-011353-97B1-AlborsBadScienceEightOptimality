@@ -9,5 +9,40 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011353-97B1-AlborsBadScienceEightOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a real $8\\times8$ matrix $A$ whose rows all have Euclidean norm one, define\n\n$$\\beta(A)=2^{-8}\\sum_{x\\in\\{-1,1\\}^{8}}\\|Ax\\|_\\infty,\\qquad \\|y\\|_\\infty=\\max_{1\\le i\\le 8}|y_i|.$$\n\nLet $I_k$ denote the $k\\times k$ identity matrix. The matrix obtained by applying the lifting construction twice to $M_2/\\sqrt{2}$ is $A_8$, where\n\n$$M_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad M_4=\\begin{pmatrix}M_2&I_2\\\\ M_2&-I_2\\end{pmatrix},\\qquad A_8=\\frac12\\begin{pmatrix}M_4&I_4\\\\ M_4&-I_4\\end{pmatrix}.$$\n\nCorollary 4 gives $\\beta(A_8)=2$. Does $\\beta(A)\\le 2$ hold for every such $A$?",
+          "title": "Optimality of the lifted eight-dimensional bad science matrix",
+          "value": "An affirmative answer would determine the exact maximum of the mean sup norm of the images of sign vectors under a real eight-by-eight matrix with unit Euclidean rows."
+        },
+        "zh": {
+          "statement": "设 $A$ 为每行欧氏范数均为一的实 $8\\times8$ 矩阵，定义\n\n$$\\beta(A)=2^{-8}\\sum_{x\\in\\{-1,1\\}^{8}}\\|Ax\\|_\\infty,\\qquad \\|y\\|_\\infty=\\max_{1\\le i\\le 8}|y_i|.$$\n\n记 $I_k$ 为 $k\\times k$ 单位矩阵。从 $M_2/\\sqrt{2}$ 出发连续应用两次提升构造，所得矩阵 $A_8$ 由下式给出。\n\n$$M_2=\\begin{pmatrix}1&1\\\\1&-1\\end{pmatrix},\\qquad M_4=\\begin{pmatrix}M_2&I_2\\\\ M_2&-I_2\\end{pmatrix},\\qquad A_8=\\frac12\\begin{pmatrix}M_4&I_4\\\\ M_4&-I_4\\end{pmatrix}.$$\n\n推论 4 给出 $\\beta(A_8)=2$。对每个满足上述条件的 $A$，是否都有 $\\beta(A)\\le 2$？",
+          "title": "提升构造所得八阶坏科学矩阵的最优性",
+          "value": "若答案为肯定，就能确定八阶实矩阵在逐行欧氏范数为一的条件下，将符号向量映射后所得无穷范数的平均值的精确最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alex Albors",
+          "Hisham Bhatti",
+          "Lukshya Ganjoo",
+          "Raymond Guo",
+          "Dmitriy Kunisky",
+          "Rohan Mukherjee",
+          "Alicia Stepin",
+          "Tony Zeng"
+        ],
+        "locator": "Section 2.2, the paragraph following Corollary 4 at the start of page 6.",
+        "path": "README.md",
+        "prior_credit": "The authors credit Stefan Steinerberger for the bad science matrix problem and the matching construction. They trace the construction to Dmitriy Kunisky’s work on the Komlós problem.",
+        "revision": "a9df17153074c9dfef2ea61b3654b8c8095e0b78",
+        "sha256": "be995a6d68cac707f464106feca33a69f3cf2066bedae97957e626b73581c1c0"
+      },
+      "state": "preparing",
+      "target_digest": "28c99633402a56bc6ca6c416f88c9c280b5a4431000da6ae9b8558051016e0dd"
+    }
+  }
 }
